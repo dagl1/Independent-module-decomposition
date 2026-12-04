@@ -1,4 +1,4 @@
-    """
+
     The goal of the algorithm is to find among all the different models that comprise the
     union model, independent stoichiometrically identical choices.
     For instance if going from x (set of metabolites) to y (set of metabolites)
