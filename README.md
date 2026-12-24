@@ -95,7 +95,7 @@ I was reading up on Independent Component Analysis and while this itself is not 
 
 
 Input & Goal
-
+```math
 • Input: A matrix \(\mathbf{E}\) of shape (N_solutions × N_reactions) where every row is a steady-state flux vector converting the same net inputs to net outputs, and all entries are non-negative (\(E_{j,i} \ge 0\); if you have reversible reactions, split them into forward >= 0 and reverse >= 0 columns first).
 • Goal: Decompose every flux vector \(\mathbf{e}_{j}\) into an obligate core plus one chosen partial-flux option from each independent module \(m = 1, \dots, M\):
 \(\mathbf{e}_{j}=\mathbf{w}_{\text{core}}+\sum _{m=1}^{M}\mathbf{w}_{m,\,k_{m}(j)},\qquad k_{m}(j)\in \{1,\dots ,K_{m}\}\)
@@ -147,3 +147,4 @@ Now reconstruct the full partial-flux vector \(\mathbf{w}_{m,k}\) across all rea
 	• Check that for every row \(j\):
 \(\mathbf{E}_{j}\approx \mathbf{w}_{\text{core}}+\sum _{m=1}^{M}\mathbf{w}_{m,\,k_{m}(j)}\)
 	• If any residual remains on a hub reaction \(h\) (which happens if some module combinations are forbidden by a global budget constraint), solve a small non-negative linear least-squares regression (scipy.optimize.nnls) predicting \(\~{E}_{:,h}\) from the one-hot indicator matrix of module options \(\mathbf{Z}\) to get the exact partial shares.
+```
